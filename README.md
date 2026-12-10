@@ -4,6 +4,21 @@
 
 **一份代码，Google Chrome 和 Microsoft Edge 通用，Windows 和 macOS 通用**，不需要分版本。
 
+## 界面预览
+
+| 偷看：按 Q 暂停，显示刚才那句（上一句淡色），点「中 译」看翻译 | 查词：点单词看音标、考试标签、中英释义，⭐ 收藏时自动截取原声 |
+|---|---|
+| ![按 Q 偷看刚才那句](docs/images/peek.jpg) | ![点词查义](docs/images/lookup.jpg) |
+| **播放器 📖 菜单：字幕隐藏 / 模糊 / 显示，收藏过的词在字幕里标黄** | **生词本：原声回放、0.75 倍速、跟读 ×3、录音对比、同步 Anki** |
+| ![播放器菜单](docs/images/menu.jpg) | ![生词本](docs/images/vocab.jpg) |
+
+<sub>截图中的视频是 NASA 公开视频 [Artemis II and the Moon’s Terminator](https://www.youtube.com/watch?v=JO3P5O4hAPY)（NASA Science），字幕为视频自带的英文字幕和 YouTube 机翻。</sub>
+
+## 下载安装
+
+1. 到 **[Releases 页面](https://github.com/EvanZhangcn/ClipVocab/releases/latest)** 下载最新的 `ClipVocab-v….zip`（不是 Source code）。
+2. 解压后按里面的「安装说明.md」操作：浏览器扩展页打开「开发者模式」→「加载已解压的扩展程序」→ 选解压出来的 `ClipVocab` 文件夹。
+
 - 安装步骤（Chrome / Edge，Windows / Mac）：[docs/安装说明.md](docs/安装说明.md)
 - 功能和快捷键：[docs/使用说明.md](docs/使用说明.md)
 
@@ -12,7 +27,7 @@
 1. 克隆仓库：
 
    ```bash
-   git clone git@github.com:EvanZhangcn/ClipVocab.git
+   git clone https://github.com/EvanZhangcn/ClipVocab.git
    ```
 
 2. 打开扩展管理页并打开开发者模式：
@@ -22,13 +37,24 @@
 4. 改完代码后，在扩展页点 ClipVocab 卡片上的「重新加载」，再刷新 YouTube 页面。
    `git pull` 拿到新代码后也是一样。
 
-## 打包给别人用
+## 发布新版本
+
+1. 改 `extension/manifest.json` 里的 `version`（比如改成 `0.1.2`），提交。
+2. 打同名标签并推送：
+
+   ```bash
+   git tag v0.1.2 && git push origin main v0.1.2
+   ```
+
+GitHub Actions（[.github/workflows/release.yml](.github/workflows/release.yml)）会自动打包，并在 Releases 里发布 `ClipVocab-v0.1.2.zip`。标签和 `version` 不一致时会报错，不会发布。
+
+只想在本地打包（比如直接用微信发给别人）：
 
 ```bash
 ./scripts/package.sh
 ```
 
-会生成 `dist/ClipVocab-v<版本号>.zip`。这一个 zip 发给用 Chrome 或 Edge、Windows 或 Mac 的人都行，解压出来的 `ClipVocab` 文件夹里带着安装说明和使用说明。发新版前先改 `extension/manifest.json` 里的 `version`。
+会生成 `dist/ClipVocab-v<版本号>.zip`。这一个 zip 发给用 Chrome 或 Edge、Windows 或 Mac 的人都行，解压出来的 `ClipVocab` 文件夹里带着安装说明和使用说明。
 
 ## 目录结构
 
@@ -41,7 +67,9 @@ extension/              插件本体（加载 / 打包的就是这个文件夹�
   src/lib/              存储、词典、AnkiConnect 客户端
   src/vocab/ vocab.html 生词本页面
 docs/                   安装说明、使用说明（打包时会放进 zip）
+docs/images/            README 里的截图
 scripts/package.sh      打包脚本
+.github/workflows/      推送 v* 标签时自动打包、发布 Release
 ```
 
 ## 浏览器和系统兼容说明

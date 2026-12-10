@@ -6,11 +6,29 @@
 
 ## 界面预览
 
-| 偷看：按 Q 暂停，显示刚才那句（上一句淡色），点「中 译」看翻译 | 查词：点单词看音标、考试标签、中英释义，⭐ 收藏时自动截取原声 |
-|---|---|
-| ![按 Q 偷看刚才那句](docs/images/peek.jpg) | ![点词查义](docs/images/lookup.jpg) |
-| **播放器 📖 菜单：字幕隐藏 / 模糊 / 显示，收藏过的词在字幕里标黄** | **生词本：原声回放、0.75 倍速、跟读 ×3、录音对比、同步 Anki** |
-| ![播放器菜单](docs/images/menu.jpg) | ![生词本](docs/images/vocab.jpg) |
+### 偷看：听不懂就按 Q
+
+视频暂停，显示刚才那句，上一句以淡色显示在上方；点「中 译」可以看这句的中文翻译。
+
+![按 Q 偷看刚才那句](docs/images/peek.jpg)
+
+### 点词查义，一键收藏原声
+
+点单词弹出音标、考试标签和中英文释义；点「⭐ 收藏」会把这句重播一遍，自动截取原声。
+
+![点词查义](docs/images/lookup.jpg)
+
+### 播放器里的 📖 菜单
+
+切换字幕模式（隐藏 / 模糊 / 显示），查看字幕来源和快捷键；收藏过的词在字幕里会显示成黄色虚线。
+
+![播放器菜单](docs/images/menu.jpg)
+
+### 生词本
+
+回放原声、0.75 倍速慢放、跟读三遍、录下自己的声音和原声对比，一键同步到 Anki。
+
+![生词本](docs/images/vocab.jpg)
 
 <sub>截图中的视频是 NASA 公开视频 [Artemis II and the Moon’s Terminator](https://www.youtube.com/watch?v=JO3P5O4hAPY)（NASA Science），字幕为视频自带的英文字幕和 YouTube 机翻。</sub>
 

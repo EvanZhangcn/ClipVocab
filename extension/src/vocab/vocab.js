@@ -16,6 +16,7 @@ const fmtDate = (ms) => {
 };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ZH_SRC = { manual: '官方字幕', auto: 'YouTube 机翻', google: '机器翻译' };
+const IS_MAC = /mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '');
 
 let cards = {};
 let settings = { ...DEFAULTS };
@@ -270,7 +271,7 @@ function editNote(c, cardNode) {
   if (cardNode.querySelector('textarea.note')) return;
   const ta = document.createElement('textarea');
   ta.className = 'note';
-  ta.placeholder = '写点笔记：近义词、用法、你自己的例句……（Ctrl+Enter 保存）';
+  ta.placeholder = `写点笔记：近义词、用法、你自己的例句……（${IS_MAC ? '⌘' : 'Ctrl'}+Enter 保存）`;
   ta.value = c.note || '';
   cardNode.querySelector('.actions').after(ta);
   ta.focus();
@@ -282,7 +283,7 @@ function editNote(c, cardNode) {
     toast('笔记已保存');
   };
   ta.addEventListener('blur', save, { once: true });
-  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.ctrlKey) ta.blur(); });
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) ta.blur(); });
 }
 
 async function del(c) {

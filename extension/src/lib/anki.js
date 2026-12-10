@@ -1,5 +1,6 @@
 // ClipVocab — AnkiConnect client (https://ankiweb.net/shared/info/2055492159).
-// AnkiConnect accepts chrome-extension:// origins by default, so no Anki config is needed.
+// AnkiConnect accepts chrome-extension:// origins by default (Chrome and Edge both use that
+// origin for extensions), so no Anki config is needed.
 
 export const FIELDS = ['Word', 'Lemma', 'Phonetic', 'Meaning', 'MeaningEn', 'Sentence', 'Translation', 'Audio', 'Image', 'Source', 'Note', 'ClipVocabID'];
 
@@ -23,7 +24,7 @@ const BACK = `{{FrontSide}}
 <div class="cv-hint">桌面版 Anki：R 重放原声 · Shift+V 录下自己的跟读 · V 回放对比</div>
 </div>`;
 
-const CSS = `.card { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 20px; text-align: center; color: #1f2328; background: #fafafa; }
+const CSS = `.card { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 20px; text-align: center; color: #1f2328; background: #fafafa; }
 .nightMode.card, .night_mode .card { color: #e6e6e6; background: #1e1f22; }
 .cv { max-width: 700px; margin: 0 auto; }
 .cv-img img { max-width: 100%; max-height: 260px; border-radius: 10px; }

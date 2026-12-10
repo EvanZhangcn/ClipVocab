@@ -977,7 +977,7 @@
   const SHADOW_CSS = `
   :host { all: initial; }
   .wrap { position:absolute; inset:0; pointer-events:none; container-type:size; color:#fff;
-    font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif; --cv-bottom:64px; }
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif; --cv-bottom:64px; }
   .wrap.ad .sub, .wrap.ad .pop { display:none !important; }
   .hidden { display:none !important; }
   .sub { position:absolute; left:50%; bottom:var(--cv-bottom); transform:translateX(-50%); width:max-content;

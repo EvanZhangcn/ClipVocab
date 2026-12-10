@@ -1,0 +1,10 @@
+/* ClipVocab — page-level styles (injected by the browser, outside the shadow root). */
+
+/* While ClipVocab drives the subtitles, hide YouTube's own caption overlay. */
+html.clipvocab-active #movie_player .ytp-caption-window-container { display: none !important; }
+
+#clipvocab-host { position: absolute; inset: 0; pointer-events: none; z-index: 61; }
+
+.clipvocab-btn { display: inline-flex !important; align-items: center; justify-content: center; vertical-align: top; opacity: .75; }
+.clipvocab-btn.cv-ready { opacity: 1; }
+.clipvocab-btn svg { width: 24px; height: 24px; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .5)); }

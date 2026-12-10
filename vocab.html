@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipVocab 生词本</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="src/vocab/vocab.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="">
+      <div>
+        <h1>ClipVocab 生词本</h1>
+        <div id="stats" class="stats"></div>
+      </div>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜索单词、释义、例句、视频…" autocomplete="off">
+      <div class="seg" id="filters">
+        <button data-f="all" class="on">全部</button>
+        <button data-f="word">单词</button>
+        <button data-f="phrase">短语</button>
+        <button data-f="unsynced">未同步</button>
+      </div>
+      <button id="syncBtn" class="primary">⇪ 同步到 Anki</button>
+      <button id="settingsBtn">⚙ 设置</button>
+    </div>
+  </header>
+
+  <section id="settings" class="panel hidden">
+    <div class="cols">
+      <div>
+        <h3>看视频</h3>
+        <label class="row">默认字幕
+          <select data-setting="mode">
+            <option value="hidden">隐藏（听不懂按 Q 偷看）</option>
+            <option value="blur">模糊（鼠标移上去才看清）</option>
+            <option value="show">显示</option>
+          </select>
+        </label>
+        <label class="row"><input type="checkbox" data-setting="peekZh"> 偷看时直接显示中文翻译</label>
+        <label class="row"><input type="checkbox" data-setting="pauseOnHover"> 模糊模式：鼠标移到字幕上时暂停</label>
+        <label class="row"><input type="checkbox" data-setting="captureAudio"> 收藏时截取原声（会把这句重播一遍）</label>
+        <label class="row"><input type="checkbox" data-setting="captureImage"> 收藏时截取视频画面</label>
+        <label class="row">单句循环（R）每遍之间停顿
+          <select data-setting="loopGap" data-type="number">
+            <option value="0">不停顿</option>
+            <option value="0.5">半句长</option>
+            <option value="1">一句长（够跟读）</option>
+            <option value="1.5">1.5 句长</option>
+          </select>
+        </label>
+        <div class="keys">
+          <b>快捷键（视频页）</b>
+          <div><kbd>Q</kbd> 偷看：暂停并显示刚才那句</div>
+          <div><kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 上一句 / 重听 / 下一句</div>
+          <div><kbd>E</kbd> 切换 隐藏 / 模糊 / 显示</div>
+          <div><kbd>R</kbd> 单句循环跟读　<kbd>Esc</kbd> 关闭弹窗</div>
+          <div>点单词查词，按住拖过几个词查短语</div>
+        </div>
+      </div>
+      <div>
+        <h3>Anki（需要 Anki 桌面版 + AnkiConnect 插件）</h3>
+        <label class="row">AnkiConnect 地址 <input data-setting="ankiUrl" type="text"></label>
+        <label class="row">牌组 <input data-setting="ankiDeck" type="text"></label>
+        <label class="row">笔记类型 <input data-setting="ankiModel" type="text"></label>
+        <label class="row"><input type="checkbox" data-setting="autoSyncAnki"> 收藏后自动推送到 Anki（Anki 需开着）</label>
+        <div class="row"><button id="testAnki">测试连接</button> <span id="ankiStatus" class="muted"></span></div>
+        <p class="muted small">第一次同步会自动建好牌组和笔记类型「ClipVocab」：正面是例句 + 原声 + 画面，背面是释义和翻译。桌面版 Anki 复习时可按 Shift+V 录自己的跟读、V 回放对比。</p>
+        <h3>数据</h3>
+        <div class="row wrap">
+          <button id="exportCsv">导出 CSV（Excel）</button>
+          <button id="exportJson">完整备份（含音频）</button>
+          <label class="button">导入备份<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+        </div>
+        <p class="muted small">所有数据只存在本机这个浏览器里。换电脑或重装前，先做一次完整备份。</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="list"></main>
+  <div id="empty" class="empty hidden">
+    <div class="big">还没有收藏</div>
+    <p>打开任意一个带英文字幕的 YouTube 视频：</p>
+    <ol>
+      <li>字幕默认隐藏，正常看。</li>
+      <li>听不懂就按 <kbd>Q</kbd>，视频暂停并显示刚才那句。</li>
+      <li>点单词（或拖选几个词）查意思，点 <b>⭐ 收藏</b>。会自动连同例句、原声片段和画面一起存到这里。</li>
+    </ol>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="src/vocab/vocab.js"></script>
+</body>
+</html>

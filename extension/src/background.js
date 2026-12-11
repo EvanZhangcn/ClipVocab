@@ -58,7 +58,7 @@ function autoSync(id) {
     const card = (await store.getCards())[id];
     if (!card) return;
     try {
-      const [res] = await syncCards(settings, [card], store.getMedia);
+      const { results: [res] } = await syncCards(settings, [card], store.getMedia);
       if (res && res.ok) await store.updateCards({ [id]: { ankiNoteId: res.noteId, ankiSyncedAt: Date.now(), ankiError: null } });
       else if (res) await store.updateCards({ [id]: { ankiError: res.error } });
     } catch (e) {

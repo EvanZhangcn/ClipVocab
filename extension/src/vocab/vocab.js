@@ -299,19 +299,24 @@ async function del(c) {
 async function syncToAnki(ids) {
   const btn = $('#syncBtn');
   const list = (ids || Object.values(cards).filter((c) => !c.ankiSyncedAt).map((c) => c.id)).map((id) => cards[id]).filter(Boolean);
-  if (!list.length) return toast('都已经同步过了 ✓');
   btn.disabled = true;
   btn.textContent = '连接 Anki…';
   try {
-    const results = await syncCards(settings, list, loadMedia, (i, n) => { btn.textContent = `同步中 ${i}/${n}`; });
+    // Connect even with nothing new to push: that is when an older note type gets the new card design.
+    const { setup, results } = await syncCards(settings, list, loadMedia, (i, n) => { btn.textContent = `同步中 ${i}/${n}`; });
     const patches = {};
     let ok = 0, firstErr = '';
     for (const r of results) {
       if (r.ok) { ok++; patches[r.id] = { ankiNoteId: r.noteId, ankiSyncedAt: Date.now(), ankiError: null }; }
       else { patches[r.id] = { ankiError: r.error }; firstErr = firstErr || r.error; }
     }
-    await send({ type: 'updateCards', patches });
-    toast(ok === results.length ? `✓ 已推送 ${ok} 张到 Anki 牌组「${settings.ankiDeck}」` : `推送了 ${ok}/${results.length} 张，失败原因：${firstErr}`, 6000);
+    if (results.length) await send({ type: 'updateCards', patches });
+    const msgs = [!results.length ? '都已经同步过了 ✓'
+      : ok === results.length ? `✓ 已推送 ${ok} 张到 Anki 牌组「${settings.ankiDeck}」`
+        : `推送了 ${ok}/${results.length} 张，失败原因：${firstErr}`];
+    if (setup.upgraded) msgs.push('Anki 卡片已换成新样式：正面看词盲听，翻面显示原句并再放一遍');
+    if (setup.droppedImages) msgs.push(`已去掉 ${setup.droppedImages} 张旧卡片上的截图`);
+    toast(msgs.join('；'), msgs.length > 1 ? 9000 : 6000);
   } catch (e) {
     toast('同步失败：' + e.message, 7000);
   } finally {

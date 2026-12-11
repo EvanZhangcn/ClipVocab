@@ -43,7 +43,7 @@
         <label class="row"><input type="checkbox" data-setting="peekZh"> 偷看时直接显示中文翻译</label>
         <label class="row"><input type="checkbox" data-setting="pauseOnHover"> 模糊模式：鼠标移到字幕上时暂停</label>
         <label class="row"><input type="checkbox" data-setting="captureAudio"> 收藏时截取原声（会把这句重播一遍）</label>
-        <label class="row"><input type="checkbox" data-setting="captureImage"> 收藏时截取视频画面</label>
+        <label class="row"><input type="checkbox" data-setting="captureImage"> 收藏时截取视频画面（只在生词本里显示，不会同步到 Anki）</label>
         <label class="row">单句循环（R）每遍之间停顿
           <select data-setting="loopGap" data-type="number">
             <option value="0">不停顿</option>
@@ -68,7 +68,7 @@
         <label class="row">笔记类型 <input data-setting="ankiModel" type="text"></label>
         <label class="row"><input type="checkbox" data-setting="autoSyncAnki"> 收藏后自动推送到 Anki（Anki 需开着）</label>
         <div class="row"><button id="testAnki">测试连接</button> <span id="ankiStatus" class="muted"></span></div>
-        <p class="muted small">第一次同步会自动建好牌组和笔记类型「ClipVocab」：正面是例句 + 原声 + 画面，背面是释义和翻译。桌面版 Anki 复习时可按 Shift+V 录自己的跟读、V 回放对比。</p>
+        <p class="muted small">第一次同步会自动建好牌组和笔记类型「ClipVocab」：正面只有单词，自动盲放这句原声；翻面显示原句并再放一遍，下面是翻译和释义。卡片不带截图，手机上占空间小。桌面版 Anki 复习时可按 Shift+V 录自己的跟读、V 回放对比。</p>
         <h3>数据</h3>
         <div class="row wrap">
           <button id="exportCsv">导出 CSV（Excel）</button>

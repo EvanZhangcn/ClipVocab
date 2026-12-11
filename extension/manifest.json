@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "ClipVocab · YouTube 听力生词本",
   "short_name": "ClipVocab",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minimum_chrome_version": "116",
   "description": "看 YouTube 学英语：字幕默认隐藏，听不懂一键偷看；点词查义、收藏例句并截取原声，跟读练习，一键同步 Anki。",
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
